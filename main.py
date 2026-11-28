@@ -39,8 +39,6 @@ def chon_anh():
         danh_sach_anh = quet_danh_sach_anh()
 
         print("\n========================================")
-        print("       UNG DUNG XU LY ANH BANG OPENCV")
-        print("========================================")
         print("\nDANH SACH ANH:")
 
         if danh_sach_anh:
@@ -161,22 +159,49 @@ def xu_ly_median_filter(anh, tep_anh):
     return duong_dan
 
 
+# def xu_ly_sharpening(anh, tep_anh):
+#     kernel = np.array(
+#         [
+#             [0, -1, 0],
+#             [-1, 5, -1],
+#             [0, -1, 0],
+#         ]
+#     )
+#     anh_sac_net = cv2.filter2D(anh, -1, kernel)
+#     duong_dan = (
+#         THU_MUC_KET_QUA
+#         / "sharpen"
+#         / f"{tep_anh.name}_sharpen.png"
+#     )
+#     luu_ket_qua(anh_sac_net, duong_dan)
+#     return duong_dan
+
+
 def xu_ly_sharpening(anh, tep_anh):
-    kernel = np.array(
-        [
-            [0, -1, 0],
-            [-1, 5, -1],
-            [0, -1, 0],
-        ]
+    # Lam mo anh de tach thanh phan chi tiet
+    anh_lam_mo = cv2.GaussianBlur(anh, (0, 0), 3)
+
+    # Tang do sac net voi cuong do 90%
+    alpha = 1.9
+    beta = 1 - alpha
+
+    anh_sac_net = cv2.addWeighted(
+        anh,
+        alpha,
+        anh_lam_mo,
+        beta,
+        0
     )
-    anh_sac_net = cv2.filter2D(anh, -1, kernel)
+
     duong_dan = (
         THU_MUC_KET_QUA
         / "sharpen"
         / f"{tep_anh.name}_sharpen.png"
     )
+
     luu_ket_qua(anh_sac_net, duong_dan)
     return duong_dan
+
 
 
 def nhap_gamma():
